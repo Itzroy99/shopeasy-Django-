@@ -38,9 +38,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     #LOCAL APPS
-    "accounts",
     "products",
     "orders",
+    "accounts",
 ]
 
 MIDDLEWARE = [

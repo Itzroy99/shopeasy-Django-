@@ -9,3 +9,5 @@ class Product(models.Model):
 
     # def __str__(self):
     #     return self.name
+
+# Product.objects.all().filter(stock__gt=0)

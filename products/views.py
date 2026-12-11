@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.http.response import Http404, JsonResponse
+from django.http.response import Http404, JsonResponse 
 from django.urls import reverse
 from django.http.request import HttpRequest
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
@@ -57,8 +57,8 @@ def product_details(request,pk):
             break
 
     if not data:
-        # return Http404(f"Product with {pk} does not exist")
-        return redirect("products:list")
+        return Http404(f"Product with '{pk}' does not exist")
+        # return redirect("products:list")
     
     return render(
         request,
@@ -86,6 +86,20 @@ def product_json(request, pk):
             "price": data["price"],
             "stock": data["stock"],
     })
+
+def product_search(request):
+    search=request.GET.get("q")
+    for i in temp_data:
+        if i["name"]==search:
+            data=i
+            break
+
+    
+    return render(
+        request,
+        "products/product_details.html",
+        {"data" : data},
+    )
 
     
     
